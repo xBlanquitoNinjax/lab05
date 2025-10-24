@@ -1,0 +1,36 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-danger text-white">
+                <h2 class="card-title mb-0">Eliminar Profesor</h2>
+            </div>
+            <div class="card-body text-center">
+                <div class="alert alert-warning">
+                    <h4>¿Estás seguro de eliminar este profesor?</h4>
+                    <p class="mb-0">Esta acción no se puede deshacer.</p>
+                </div>
+                
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <h5>Información del Profesor:</h5>
+                        <p><strong>Nombre:</strong> {{ profesor.nombre }} {{ profesor.apellido }}</p>
+                        <p><strong>DNI:</strong> {{ profesor.dni }}</p>
+                        <p><strong>Email:</strong> {{ profesor.email }}</p>
+                        <p><strong>Especialidad:</strong> {{ profesor.especialidad }}</p>
+                    </div>
+                </div>
+
+                <form method="POST">
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                        <a href="{{ url_for('profesor.index') }}" class="btn btn-secondary me-md-2">Cancelar</a>
+                        <button type="submit" class="btn btn-danger">Sí, Eliminar Profesor</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

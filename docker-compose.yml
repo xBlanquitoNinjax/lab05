@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "8000:5000"
+    depends_on:
+      - db
+    # volumes:
+    #   - .:/app    # COMENTA ESTA LÍNEA
+    environment:
+      - FLASK_ENV=production
+      - DB_HOST=db
+      - DB_NAME=universidad
+      - DB_USER=usuario
+      - DB_PASS=password
+
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: universidad
+      MYSQL_USER: usuario
+      MYSQL_PASSWORD: password
+    ports:
+      - "3307:3306"    # Cambia 3306 por 3307
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+      - db_data:/var/lib/mysql
+
+volumes:
+  db_data:
